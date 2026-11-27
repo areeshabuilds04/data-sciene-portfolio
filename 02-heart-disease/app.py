@@ -200,7 +200,7 @@ if st.button("🩺 Assess Heart Disease Risk", type="primary", use_container_wid
     prob_sick = float(model.predict_proba(input_df)[0, 1])
     is_high_risk = prob_sick >= THRESHOLD
 
-        if is_high_risk:
+    if is_high_risk:
         st.markdown(
             f"""
             <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:16px; padding:1.3rem 1.5rem; margin-top:1rem;">
