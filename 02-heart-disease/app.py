@@ -200,17 +200,36 @@ if st.button("🩺 Assess Heart Disease Risk", type="primary", use_container_wid
     prob_sick = float(model.predict_proba(input_df)[0, 1])
     is_high_risk = prob_sick >= THRESHOLD
 
-    if is_high_risk:
-        st.error(
-            f"### ⚠️ Elevated Heart Disease Risk Detected ({prob_sick * 100:.1f}%)\n"
-            f"Exceeds the clinical screening threshold of **{THRESHOLD * 100:.0f}%**. "
-            "Recommend follow-up cardiology evaluation."
+        if is_high_risk:
+        st.markdown(
+            f"""
+            <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:16px; padding:1.3rem 1.5rem; margin-top:1rem;">
+                <div style="color:#be123c; font-size:1.25rem; font-weight:700; margin-bottom:0.3rem;">
+                    ⚠️ Elevated Heart Disease Risk Detected ({prob_sick * 100:.1f}%)
+                </div>
+                <div style="color:#4b5563; font-size:0.96rem;">
+                    Exceeds the clinical screening threshold of <b>{THRESHOLD * 100:.0f}%</b>.
+                    Recommend follow-up cardiology evaluation.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
     else:
-        st.success(
-            f"### ✅ Low Heart Disease Risk ({prob_sick * 100:.1f}%)\n"
-            f"Below the clinical screening threshold of **{THRESHOLD * 100:.0f}%**."
+        st.markdown(
+            f"""
+            <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:16px; padding:1.3rem 1.5rem; margin-top:1rem;">
+                <div style="color:#047857; font-size:1.25rem; font-weight:700; margin-bottom:0.3rem;">
+                    ✅ Low Heart Disease Risk ({prob_sick * 100:.1f}%)
+                </div>
+                <div style="color:#4b5563; font-size:0.96rem;">
+                    Below the clinical screening threshold of <b>{THRESHOLD * 100:.0f}%</b>.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
+
 
     st.progress(min(max(prob_sick, 0.0), 1.0))
 
