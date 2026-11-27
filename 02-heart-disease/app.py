@@ -16,6 +16,10 @@ st.markdown(
     <style>
     .stApp {
         background: linear-gradient(135deg, #fff5f7 0%, #f8f9fc 100%);
+        color: #1f2937;
+    }
+    .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p {
+        color: #1f2937 !important;
     }
     .hero-card {
         background: #ffffff;
@@ -26,26 +30,32 @@ st.markdown(
         margin-bottom: 1.2rem;
     }
     .hero-title {
-        color: #9c1c48;
+        color: #9c1c48 !important;
         font-size: 1.85rem;
         font-weight: 700;
         margin-bottom: 0.25rem;
     }
     .hero-sub {
-        color: #5c6470;
+        color: #4b5563 !important;
         font-size: 0.98rem;
         margin-bottom: 0;
     }
-    .result-box {
-        padding: 1.4rem;
-        border-radius: 16px;
-        margin-top: 1rem;
-        border: 1px solid #e6e8ef;
+    div.stButton > button {
+        background-color: #ffffff;
+        color: #9c1c48 !important;
+        border: 1px solid #f3d5dc;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+    div.stButton > button:hover {
+        background-color: #ffe4ec;
+        border-color: #d6336c;
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
 
 # --- Load Trained Pipeline Safely ---
 @st.cache_resource
